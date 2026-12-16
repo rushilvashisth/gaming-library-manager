@@ -1,3 +1,5 @@
+games = []
+
 def display_menu():
 
     print("=" * 36)
@@ -17,10 +19,16 @@ while True:
     choice = input("Enter your choice: ").strip().lower()
 
     if choice in ("1", "add game"):
-        print("Add Game Selected")
+        game_name = input("Enter game name:" )
+        games.append(game_name)
+        print(f"{game_name} added successfully!")
 
     elif choice in ("2", "view library"):
-        print("View Library Selected")
+        for game_name in games:
+            print(game_name)
+
+        if not games:
+            print("List is empty!")
 
     elif choice in ("3", "search game"):
         print("Search Game Selected")
