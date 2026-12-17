@@ -19,9 +19,16 @@ while True:
     choice = input("Enter your choice: ").strip().lower()
 
     if choice in ("1", "add game"):
-        game_name = input("Enter game name:" )
+        game_name = input("Enter game name:" ).strip()
         games.append(game_name)
         print(f"{game_name} added successfully!")
+
+
+
+
+
+
+
 
     elif choice in ("2", "view library"):
         for game_name in games:
@@ -30,14 +37,57 @@ while True:
         if not games:
             print("List is empty!")
 
+
+
+
+
+
+
+
     elif choice in ("3", "search game"):
-        print("Search Game Selected")
+        search_game = input("Please enter the game you are looking for: ").strip()
+
+        if search_game.lower() in [game_name.lower() for game_name in games]:
+            print(f"{search_game} is in your library!")
+        else:
+            print("Game is not in the list!")
+
+
+
+
+
+
 
     elif choice in ("4", "remove game"):
-        print("Remove Game Selected")
+        remove_game = input("Please enter the game you wish to remove: ").strip()
+        
+        lower_games = [game_name.lower() for game_name in games]
+
+        if remove_game.lower() in lower_games:
+
+            confirm = input("Are you sure? (yes/no): ").strip().lower()
+
+            if confirm =="yes":
+                index = lower_games.index(remove_game.lower())
+                removed_games = games.pop(index)
+                print(f"{removed_games} has been removed from the library!")
+
+            else:
+                print("Removal was cancelled")
+        else:
+            print("Game not found")
+
+
+
 
     elif choice in ("5", "update status"):
         print("Update Status Selected")
+
+
+
+
+
+
 
     elif choice in ("6", "exit"):
         print("Exit Selected")
